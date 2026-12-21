@@ -1,0 +1,33 @@
+LIBRARY IEEE;
+USE IEEE.STD_LOGIC_1164.ALL;
+USE IEEE.NUMERIC_STD.ALL;
+USE work.RiscV_Package.ALL;
+
+ENTITY OR_Reducer IS
+    GENERIC(
+        NUM_ELEMENTS_ARRAY  : INTEGER := 4;
+        ELEMENT_DATA_WIDTH  : INTEGER := 32
+    );
+    PORT(
+        Vect        :  IN STD_LOGIC_VECTOR((NUM_ELEMENTS_ARRAY*ELEMENT_DATA_WIDTH)-1 DOWNTO 0);
+        Bitmask     : OUT STD_LOGIC_VECTOR((ELEMENT_DATA_WIDTH)-1 DOWNTO 0)
+    );
+END ENTITY OR_Reducer;
+
+ARCHITECTURE behavioral OF OR_Reducer IS
+    TYPE INPUT_ARRAY IS ARRAY(0 TO NUM_ELEMENTS_ARRAY) OF STD_LOGIC_VECTOR(ELEMENT_DATA_WIDTH-1 DOWNTO 0);
+    SIGNAL Input_Vect : INPUT_ARRAY := (OTHERS => (OTHERS => '0'));
+
+BEGIN
+
+    Input_Vect(0) <= Vect(ELEMENT_DATA_WIDTH-1 DOWNTO 0);
+    genproc : FOR i IN 1 TO NUM_ELEMENTS_ARRAY-1 GENERATE
+        Input_Vect(i) <= 
+            Vect((ELEMENT_DATA_WIDTH*(i+1))-1 DOWNTO (ELEMENT_DATA_WIDTH*i)) 
+            OR
+            Input_Vect(i-1);
+    END GENERATE genproc;
+
+    Bitmask <= Input_Vect(NUM_ELEMENTS_ARRAY-1);
+
+END ARCHITECTURE behavioral;
