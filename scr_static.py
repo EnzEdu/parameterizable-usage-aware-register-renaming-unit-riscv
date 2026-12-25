@@ -83,6 +83,11 @@ class Static_Analyser:
 
         opt_levels = ["O0", "O1", "O2", "O3"]
         for opt_level in opt_levels:
+
+            self.num_files_analyzed = 0
+            for entry in self.architectures_dict[0]:
+                entry[1] = 0
+
             for repo_name in list_repo_names:
                 path_to_assembly = './out/static_analysis/assembly/' + repo_name + '/'
                 print(repo_name, " ", path_to_assembly)

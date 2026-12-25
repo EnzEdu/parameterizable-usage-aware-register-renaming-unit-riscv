@@ -3,8 +3,8 @@
 **Submission ID**: 10833
 
 **Authors**:
-- Enzo Eduardo Cassiano Ibiapina
-- Ivan Saraiva Silva
+- Enzo Eduardo Cassiano Ibiapina (Federal University of Piauí)
+- Ivan Saraiva Silva (Federal University of Piauí)
 
 ---
 

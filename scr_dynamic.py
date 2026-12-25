@@ -142,7 +142,7 @@ def update_gem5_config_file(file_name):
 
 def execute_gem5(file_name):
 
-    path_to_gem5 = "../gem5/build/RISCV/gem5.opt"
+    path_to_gem5 = "../enzo/gem5-24.1.0.3/build/RISCV/gem5.opt"
 
     # Define output directory option
     # outdir = without modification, the directory is created where the gem5 config is located (here)
@@ -180,6 +180,9 @@ def count_registers(list_gem5_folders, opt_level):
     # Analysis each trace.txt file produced by the compiler
     files_analyzed = 0
     instructions_analyzed = 0
+    for entry in riscv_abi_arch:
+        entry[1] = 0
+
     for folder in list_gem5_folders:
         if not module_os.path.exists("./out/dynamic_analysis/gem5/" + folder + "/trace.txt"):
                 continue
@@ -220,12 +223,12 @@ def count_registers(list_gem5_folders, opt_level):
             files_analyzed = files_analyzed + 1
             print(folder, "analyzed!")
 
-    with open("sa_" + opt_level + "_info.txt", "w") as f:
+    with open("sd_" + opt_level + "_info.txt", "w") as f:
         for i in range(0, len(riscv_abi_arch)):
             register_tuple = riscv_abi_arch[i]
-            print(register_tuple)
+            f.write(str(register_tuple) + "\n")
         f.write(str(files_analyzed))
-        f.write("files analyzed!")
+        f.write("files analyzed!\n")
         f.write(str(instructions_analyzed))
         f.write("instructions analyzed!")
 
@@ -263,11 +266,11 @@ def generate_graph(opt_level):
     module_plotter.tight_layout()
 
     # Save the plot as .png and .pdf
-    module_plotter.savefig('O3_trace_register_values_graph.png', dpi=300, bbox_inches='tight')
-    module_plotter.savefig('O3_trace_register_values_graph.pdf', bbox_inches='tight')
+    module_plotter.savefig("sd_" + opt_level + '_trace_register_values_graph.png', dpi=300, bbox_inches='tight')
+    module_plotter.savefig("sd_" + opt_level + '_trace_register_values_graph.pdf', bbox_inches='tight')
 
     # Display the plot
-    module_plotter.show()
+    #module_plotter.show()
 
 
 
