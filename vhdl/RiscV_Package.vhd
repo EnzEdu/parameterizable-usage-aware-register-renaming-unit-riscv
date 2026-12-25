@@ -75,42 +75,35 @@ PACKAGE RiscV_Package IS
 
     TYPE ARF_REGISTERS_EVERY_SLICE_RRF_ARR IS ARRAY(0 TO NUM_SLICES_RRF-1) OF NATURAL;
     CONSTANT NUM_ARF_REGISTERS_EVERY_RRF_SLICE_VECT : ARF_REGISTERS_EVERY_SLICE_RRF_ARR := (
-        8, 16, 8
+        9, 8, 15
     );
 
     -- [sp, a0, a1, a2, a3, a4, a5, a6, a7]
     TYPE REGISTERS_SLICE_1_RRF_ARR IS ARRAY(0 TO NUM_ARF_REGISTERS_EVERY_RRF_SLICE_VECT(0)-1) OF STD_LOGIC_VECTOR(SIZE_NUM_ENTRIES_ARF-1 DOWNTO 0);
     CONSTANT REGISTERS_SLICE_1_RRF_VECT : REGISTERS_SLICE_1_RRF_ARR := (
-        std_logic_vector(to_unsigned( 0, SIZE_NUM_ENTRIES_ARF)), -- zero
-        std_logic_vector(to_unsigned( 8, SIZE_NUM_ENTRIES_ARF)), -- s0
+        std_logic_vector(to_unsigned( 2, SIZE_NUM_ENTRIES_ARF)), -- sp
         std_logic_vector(to_unsigned(10, SIZE_NUM_ENTRIES_ARF)), -- a0
         std_logic_vector(to_unsigned(11, SIZE_NUM_ENTRIES_ARF)), -- a1
         std_logic_vector(to_unsigned(12, SIZE_NUM_ENTRIES_ARF)), -- a2
         std_logic_vector(to_unsigned(13, SIZE_NUM_ENTRIES_ARF)), -- a3
         std_logic_vector(to_unsigned(14, SIZE_NUM_ENTRIES_ARF)), -- a4
-        std_logic_vector(to_unsigned(15, SIZE_NUM_ENTRIES_ARF))  -- a5
+        std_logic_vector(to_unsigned(15, SIZE_NUM_ENTRIES_ARF)), -- a5
+        std_logic_vector(to_unsigned(16, SIZE_NUM_ENTRIES_ARF)), -- a6
+        std_logic_vector(to_unsigned(17, SIZE_NUM_ENTRIES_ARF))  -- a7
     );
     
 
     -- [zero, ra, s0, s1, s2, s8, s9, s10]
     TYPE REGISTERS_SLICE_2_RRF_ARR IS ARRAY(0 TO NUM_ARF_REGISTERS_EVERY_RRF_SLICE_VECT(1)-1) OF STD_LOGIC_VECTOR(SIZE_NUM_ENTRIES_ARF-1 DOWNTO 0);
     CONSTANT REGISTERS_SLICE_2_RRF_VECT : REGISTERS_SLICE_2_RRF_ARR := (
+        std_logic_vector(to_unsigned( 0, SIZE_NUM_ENTRIES_ARF)), -- zero
         std_logic_vector(to_unsigned( 1, SIZE_NUM_ENTRIES_ARF)), -- ra
-        std_logic_vector(to_unsigned( 2, SIZE_NUM_ENTRIES_ARF)), -- sp
-        std_logic_vector(to_unsigned(16, SIZE_NUM_ENTRIES_ARF)), -- a6
-        std_logic_vector(to_unsigned(17, SIZE_NUM_ENTRIES_ARF)), -- a7
+        std_logic_vector(to_unsigned( 8, SIZE_NUM_ENTRIES_ARF)), -- s0
         std_logic_vector(to_unsigned( 9, SIZE_NUM_ENTRIES_ARF)), -- s1
         std_logic_vector(to_unsigned(18, SIZE_NUM_ENTRIES_ARF)), -- s2
-        std_logic_vector(to_unsigned(19, SIZE_NUM_ENTRIES_ARF)), -- s3
-        std_logic_vector(to_unsigned(20, SIZE_NUM_ENTRIES_ARF)), -- s4
-        std_logic_vector(to_unsigned(21, SIZE_NUM_ENTRIES_ARF)), -- s5
-        std_logic_vector(to_unsigned(22, SIZE_NUM_ENTRIES_ARF)), -- s6
-        std_logic_vector(to_unsigned(23, SIZE_NUM_ENTRIES_ARF)), -- s7
         std_logic_vector(to_unsigned(24, SIZE_NUM_ENTRIES_ARF)), -- s8
-        std_logic_vector(to_unsigned( 6, SIZE_NUM_ENTRIES_ARF)), -- t1
-        std_logic_vector(to_unsigned(28, SIZE_NUM_ENTRIES_ARF)), -- t3
-        std_logic_vector(to_unsigned(29, SIZE_NUM_ENTRIES_ARF)), -- t4
-        std_logic_vector(to_unsigned(30, SIZE_NUM_ENTRIES_ARF))  -- t5
+        std_logic_vector(to_unsigned(25, SIZE_NUM_ENTRIES_ARF)), -- s9
+        std_logic_vector(to_unsigned(26, SIZE_NUM_ENTRIES_ARF))  -- s10
     );
     
     
@@ -119,11 +112,18 @@ PACKAGE RiscV_Package IS
     CONSTANT REGISTERS_SLICE_3_RRF_VECT : REGISTERS_SLICE_3_RRF_ARR := (
         std_logic_vector(to_unsigned( 3, SIZE_NUM_ENTRIES_ARF)), -- gp
         std_logic_vector(to_unsigned( 4, SIZE_NUM_ENTRIES_ARF)), -- tp
-        std_logic_vector(to_unsigned(25, SIZE_NUM_ENTRIES_ARF)), -- s9
-        std_logic_vector(to_unsigned(26, SIZE_NUM_ENTRIES_ARF)), -- s10
-        std_logic_vector(to_unsigned(27, SIZE_NUM_ENTRIES_ARF)), -- s11
         std_logic_vector(to_unsigned( 5, SIZE_NUM_ENTRIES_ARF)), -- t0
+        std_logic_vector(to_unsigned( 6, SIZE_NUM_ENTRIES_ARF)), -- t1
         std_logic_vector(to_unsigned( 7, SIZE_NUM_ENTRIES_ARF)), -- t2
+        std_logic_vector(to_unsigned(19, SIZE_NUM_ENTRIES_ARF)), -- s3
+        std_logic_vector(to_unsigned(20, SIZE_NUM_ENTRIES_ARF)), -- s4
+        std_logic_vector(to_unsigned(21, SIZE_NUM_ENTRIES_ARF)), -- s5
+        std_logic_vector(to_unsigned(22, SIZE_NUM_ENTRIES_ARF)), -- s6
+        std_logic_vector(to_unsigned(23, SIZE_NUM_ENTRIES_ARF)), -- s7
+        std_logic_vector(to_unsigned(27, SIZE_NUM_ENTRIES_ARF)), -- s11
+        std_logic_vector(to_unsigned(28, SIZE_NUM_ENTRIES_ARF)), -- t3
+        std_logic_vector(to_unsigned(29, SIZE_NUM_ENTRIES_ARF)), -- t4
+        std_logic_vector(to_unsigned(30, SIZE_NUM_ENTRIES_ARF)), -- t5
         std_logic_vector(to_unsigned(31, SIZE_NUM_ENTRIES_ARF))  -- t6
     );
 

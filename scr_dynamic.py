@@ -26,34 +26,30 @@ riscv_abi_arch = [
     #[['fs2'], 0], [['fs3'], 0], [['fs4'], 0], [['fs5'], 0], [['fs6'], 0], [['fs7'], 0], [['fs8'], 0], [['fs9'], 0], [['fs10'], 0], [['fs11'], 0], 
     #[['ft8'], 0], [['ft9'], 0], [['ft10'], 0], [['ft11'], 0]
 ]
-files_analyzed = 0
-instructions_analyzed = 0
 
 
 
 def main():
 
-    # Compiles on gen5 every C file on the data/dynamic_analysis path
-    list_files = module_os.listdir("./data/dynamic_analysis/")
-    for file_name_with_ext in list_files:
-        if (file_name_with_ext[-2:] == ".c"):
-            file_name = file_name_with_ext[:-2]
-            print(file_name, ":", sep="")
-            gem5_pipeline(file_name)
-    print()
-
-    # Analysis each trace.txt file produced by the compiler 
-    list_gem5_folders = module_os.listdir("./out/dynamic_analysis/gem5/")
-    files_analyzed, instructions_analyzed = count_registers(list_gem5_folders)
-
-    # Generates graph
-    generate_graph(files_analyzed, instructions_analyzed)
-
-
-
-
-
-
+    opt_levels = ["O0", "O1", "O2", "O3"]
+    for opt_level in opt_levels:
+        # Compiles on gen5 every C file on the data/dynamic_analysis path
+        list_files = module_os.listdir("./data/dynamic_analysis/")
+        for file_name_with_ext in list_files:
+            if (file_name_with_ext[-2:] == ".c"):
+                file_name = file_name_with_ext[:-2]
+                print(file_name, ":", sep="")
+                generate_binary(file_name, opt_level)
+                update_gem5_config_file(file_name)
+                execute_gem5(file_name)
+        print()
+    
+        # Analysis each trace.txt file produced by the compiler 
+        list_gem5_folders = module_os.listdir("./out/dynamic_analysis/gem5/")
+        files_analyzed, instructions_analyzed = count_registers(list_gem5_folders, opt_level)
+    
+        # Generates graph
+        generate_graph(opt_level)
 
 
 
@@ -84,10 +80,6 @@ def main():
 
 
 
-def gem5_pipeline(filename):
-    generate_binary(filename)
-    update_gem5_config_file(filename)
-    execute_gem5(filename)
 
 
 
@@ -98,13 +90,19 @@ def gem5_pipeline(filename):
 
 
 
-def generate_binary(file_name):
+
+
+
+
+
+
+def generate_binary(file_name, opt_level):
     path_to_source_code = "data/dynamic_analysis/" + file_name + ".c"
     path_to_assembly = "out/dynamic_analysis/binaries/" + file_name + ".o"
     path_to_riscv_gcc = "~/Desktop/enzo/riscv-gnu-toolchain-RV32IM/riscv/bin/riscv32-unknown-elf-gcc"
 
     # Constructs the toolchain command to generate the binary
-    toolchain_command = path_to_riscv_gcc + " " + path_to_source_code + " -march=rv32im -mabi=ilp32 -lm -static -O3 -o " + path_to_assembly
+    toolchain_command = path_to_riscv_gcc + " " + path_to_source_code + " -march=rv32im -mabi=ilp32 -lm -static -" + opt_level + " -o " + path_to_assembly
 
     # Executes the command
     retcode = module_subprocess.run(toolchain_command, stdout=module_subprocess.PIPE, stderr=module_subprocess.PIPE, shell=True)
@@ -123,7 +121,7 @@ def update_gem5_config_file(file_name):
     file_path = "../out/dynamic_analysis/binaries/"
     binary_line = "binary = os.path.join(thispath,\"" + file_path + file_name + ".o\",)\n"
     lines = []
-    with open("src/gem5_custom_config.py", 'r') as file:
+    with open("cfg/gem5_custom_config.py", 'r') as file:
         lines = file.readlines()
         for i in range(0, len(lines)-1):
             line = lines[i]
@@ -135,7 +133,7 @@ def update_gem5_config_file(file_name):
 
     # Updates the file with the next C binary
     if (is_binary_file_updated == True):
-        f = open("src/gem5_custom_config.py", "w")
+        f = open("cfg/gem5_custom_config.py", "w")
         for line in lines:
             f.write(line)
         f.close()
@@ -165,7 +163,7 @@ def execute_gem5(file_name):
             debug_flags_option = debug_flags_option + ","
 
     # Full command
-    gem5_command = path_to_gem5 + " " + outdir_option + " " + trace_file_option + " " + debug_flags_option + " " + "src/gem5_custom_config.py"
+    gem5_command = path_to_gem5 + " " + outdir_option + " " + trace_file_option + " " + debug_flags_option + " " + "cfg/gem5_custom_config.py"
 
     # Executing the gem5
     print("\tTrace: ", sep="", end="")
@@ -177,7 +175,7 @@ def execute_gem5(file_name):
 
 
 
-def count_registers(list_gem5_folders):
+def count_registers(list_gem5_folders, opt_level):
 
     # Analysis each trace.txt file produced by the compiler
     files_analyzed = 0
@@ -222,9 +220,14 @@ def count_registers(list_gem5_folders):
             files_analyzed = files_analyzed + 1
             print(folder, "analyzed!")
 
-    for i in range(0, len(riscv_abi_arch)):
-        register_tuple = riscv_abi_arch[i]
-        print(register_tuple)
+    with open("sa_" + opt_level + "_info.txt", "w") as f:
+        for i in range(0, len(riscv_abi_arch)):
+            register_tuple = riscv_abi_arch[i]
+            print(register_tuple)
+        f.write(str(files_analyzed))
+        f.write("files analyzed!")
+        f.write(str(instructions_analyzed))
+        f.write("instructions analyzed!")
 
     return (files_analyzed, instructions_analyzed)
 
@@ -234,10 +237,7 @@ def count_registers(list_gem5_folders):
 
 
 
-def generate_graph(files_analyzed, instructions_analyzed):
-    print(files_analyzed, "files analyzed!")
-    print(instructions_analyzed, "instructions analyzed!")
-    print("Generating graph...")
+def generate_graph(opt_level):
 
     # Separate the registers and values for plotting
     labels = [register_tuple[0][0] for register_tuple in riscv_abi_arch]

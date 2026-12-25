@@ -1,0 +1,1010 @@
+Analysis & Synthesis report for Macro
+Fri Dec 25 10:58:20 2026
+Quartus Prime Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[0].FU_Type
+  9. State Machine - |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type
+ 10. Registers Removed During Synthesis
+ 11. General Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Entries_Masks
+ 14. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Renamed_Entries_Masks
+ 15. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_RRF_Completed_Entries_Masks
+ 16. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Freed_Entries_Masks
+ 17. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Updated_Is_Renamed
+ 18. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Data_Masks
+ 19. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Entry_Register_Tag_Masks
+ 20. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_ARF_Tags_Bitmasks
+ 21. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Tags_Bitmasks
+ 22. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_RBU_Tags_Bitmasks
+ 23. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Tags_Bitmasks
+ 24. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_ARF_Data_Bitmasks
+ 25. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Data_Bitmasks
+ 26. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Data_Bitmasks
+ 27. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1
+ 28. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2
+ 29. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3
+ 30. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:0:orred
+ 31. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:1:orred
+ 32. Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:chosen_free_tags_ctrl
+ 33. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:1:RS2_Searcher"
+ 34. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:1:RS1_Searcher"
+ 35. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher"
+ 36. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher"
+ 37. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3"
+ 38. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2"
+ 39. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1"
+ 40. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Freed_Entries_Masks"
+ 41. Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF"
+ 42. Port Connectivity Checks: "RegisterRenamingUnit:RRU"
+ 43. Post-Synthesis Netlist Statistics for Top Partition
+ 44. Elapsed Time Per Partition
+ 45. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Fri Dec 25 10:58:19 2026           ;
+; Quartus Prime Version           ; 24.1std.0 Build 1077 03/04/2025 SC Lite Edition ;
+; Revision Name                   ; Macro                                           ;
+; Top-level Entity Name           ; Macro                                           ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 5782                                            ;
+; Total pins                      ; 333                                             ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 0                                               ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CGTFD9E5F35C7     ;                    ;
+; Top-level entity name                                                           ; Macro              ; Macro              ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.10        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   4.1%      ;
+;     Processor 3            ;   4.1%      ;
+;     Processor 4            ;   1.9%      ;
++----------------------------+-------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                    ;
++----------------------------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                         ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                     ; Library ;
++----------------------------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------+---------+
+; ../vhdl/Macro.vhd                                        ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/Macro.vhd                                        ;         ;
+; ../vhdl/OR_Reducer.vhd                                   ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/OR_Reducer.vhd                                   ;         ;
+; ../vhdl/RegisterRenamingUnit_ARF_DataValidityChecker.vhd ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_DataValidityChecker.vhd ;         ;
+; ../vhdl/RegisterRenamingUnit_ARF_OperandDataSelector.vhd ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_OperandDataSelector.vhd ;         ;
+; ../vhdl/RegisterRenamingUnit_ARF_PriorityEncoder.vhd     ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_PriorityEncoder.vhd     ;         ;
+; ../vhdl/RegisterRenamingUnit_ARF_RenamedDataSelector.vhd ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_RenamedDataSelector.vhd ;         ;
+; ../vhdl/RegisterRenamingUnit_ARF.vhd                     ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd                     ;         ;
+; ../vhdl/RegisterRenamingUnit_RRF_OperandDataSelector.vhd ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_OperandDataSelector.vhd ;         ;
+; ../vhdl/RegisterRenamingUnit_RRF_ReadyDataFinder.vhd     ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_ReadyDataFinder.vhd     ;         ;
+; ../vhdl/RegisterRenamingUnit_RRF_TagFinder.vhd           ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_TagFinder.vhd           ;         ;
+; ../vhdl/RegisterRenamingUnit_RRF.vhd                     ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd                     ;         ;
+; ../vhdl/RegisterRenamingUnit.vhd                         ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd                         ;         ;
+; ../vhdl/RiscV_Package.vhd                                ; yes             ; User VHDL File  ; C:/Users/enzin/Downloads/a/vhdl/RiscV_Package.vhd                                ;         ;
++----------------------------------------------------------+-----------------+-----------------+----------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimate of Logic utilization (ALMs needed) ; 14672       ;
+;                                             ;             ;
+; Combinational ALUT usage for logic          ; 19507       ;
+;     -- 7 input functions                    ; 1130        ;
+;     -- 6 input functions                    ; 8699        ;
+;     -- 5 input functions                    ; 4570        ;
+;     -- 4 input functions                    ; 2596        ;
+;     -- <=3 input functions                  ; 2512        ;
+;                                             ;             ;
+; Dedicated logic registers                   ; 5782        ;
+;                                             ;             ;
+; I/O pins                                    ; 333         ;
+;                                             ;             ;
+; Total DSP Blocks                            ; 0           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; Clock~input ;
+; Maximum fan-out                             ; 5782        ;
+; Total fan-out                               ; 122935      ;
+; Average fan-out                             ; 4.74        ;
++---------------------------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                                            ;
++-------------------------------------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------+--------------+
+; Compilation Hierarchy Node                                                                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                         ; Entity Name                                  ; Library Name ;
++-------------------------------------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------+--------------+
+; |Macro                                                                                    ; 19507 (0)           ; 5782 (0)                  ; 0                 ; 0          ; 333  ; 0            ; |Macro                                                                                                                                      ; Macro                                        ; work         ;
+;    |RegisterRenamingUnit:RRU|                                                             ; 19507 (2980)        ; 5782 (150)                ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU                                                                                                             ; RegisterRenamingUnit                         ; work         ;
+;       |RegisterRenamingUnit_ARF:ARF|                                                      ; 4277 (3536)         ; 1280 (1280)               ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF                                                                                ; RegisterRenamingUnit_ARF                     ; work         ;
+;          |OR_Reducer:ORR_Reduce_ARF_Renamed_Entries_Masks|                                ; 1 (1)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Renamed_Entries_Masks                                ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:Reduction_Entry_Register_Tag_Masks|                                  ; 306 (306)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Entry_Register_Tag_Masks                                  ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:Reduction_Updated_Is_Renamed|                                        ; 32 (32)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Updated_Is_Renamed                                        ; OR_Reducer                                   ; work         ;
+;          |RegisterRenamingUnit_ARF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher| ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher ; RegisterRenamingUnit_ARF_OperandDataSelector ; work         ;
+;          |RegisterRenamingUnit_ARF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher| ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher ; RegisterRenamingUnit_ARF_OperandDataSelector ; work         ;
+;          |RegisterRenamingUnit_ARF_PriorityEncoder:RRU_ARF_PE|                            ; 14 (14)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_PriorityEncoder:RRU_ARF_PE                            ; RegisterRenamingUnit_ARF_PriorityEncoder     ; work         ;
+;          |RegisterRenamingUnit_ARF_RenamedDataSelector:renameddataselector|               ; 352 (352)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_RenamedDataSelector:renameddataselector               ; RegisterRenamingUnit_ARF_RenamedDataSelector ; work         ;
+;       |RegisterRenamingUnit_RRF:RRF|                                                      ; 12250 (1640)        ; 4352 (4352)               ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF                                                                                ; RegisterRenamingUnit_RRF                     ; work         ;
+;          |OR_Reducer:Reduction_Update_Data_Bitmasks|                                      ; 7616 (7616)         ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Data_Bitmasks                                      ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:Reduction_Update_Tags_Bitmasks|                                      ; 225 (225)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Tags_Bitmasks                                      ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:\chosen_free_tags_inst:0:orred|                                      ; 7 (7)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:0:orred                                      ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:\chosen_free_tags_inst:1:orred|                                      ; 33 (33)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:1:orred                                      ; OR_Reducer                                   ; work         ;
+;          |OR_Reducer:chosen_free_tags_ctrl|                                               ; 2 (2)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:chosen_free_tags_ctrl                                               ; OR_Reducer                                   ; work         ;
+;          |RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher| ; 399 (399)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher ; RegisterRenamingUnit_RRF_OperandDataSelector ; work         ;
+;          |RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher| ; 402 (402)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher ; RegisterRenamingUnit_RRF_OperandDataSelector ; work         ;
+;          |RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|                       ; 1377 (1377)         ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder                       ; RegisterRenamingUnit_RRF_ReadyDataFinder     ; work         ;
+;          |RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1|                              ; 313 (313)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1                              ; RegisterRenamingUnit_RRF_TagFinder           ; work         ;
+;          |RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2|                              ; 159 (159)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2                              ; RegisterRenamingUnit_RRF_TagFinder           ; work         ;
+;          |RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3|                              ; 77 (77)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3                              ; RegisterRenamingUnit_RRF_TagFinder           ; work         ;
++-------------------------------------------------------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+---------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[0].FU_Type                                                                                                                                                                          ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+; Name                             ; Inst_Info_Vect[0].FU_Type.STO_FU ; Inst_Info_Vect[0].FU_Type.LOA_FU ; Inst_Info_Vect[0].FU_Type.BRA_FU ; Inst_Info_Vect[0].FU_Type.DIV_FU ; Inst_Info_Vect[0].FU_Type.MUL_FU ; Inst_Info_Vect[0].FU_Type.INT_FU ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+; Inst_Info_Vect[0].FU_Type.INT_FU ; 0                                ; 0                                ; 0                                ; 0                                ; 0                                ; 0                                ;
+; Inst_Info_Vect[0].FU_Type.MUL_FU ; 0                                ; 0                                ; 0                                ; 0                                ; 1                                ; 1                                ;
+; Inst_Info_Vect[0].FU_Type.DIV_FU ; 0                                ; 0                                ; 0                                ; 1                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[0].FU_Type.BRA_FU ; 0                                ; 0                                ; 1                                ; 0                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[0].FU_Type.LOA_FU ; 0                                ; 1                                ; 0                                ; 0                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[0].FU_Type.STO_FU ; 1                                ; 0                                ; 0                                ; 0                                ; 0                                ; 1                                ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type                                                                                                                                                                          ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+; Name                             ; Inst_Info_Vect[1].FU_Type.STO_FU ; Inst_Info_Vect[1].FU_Type.LOA_FU ; Inst_Info_Vect[1].FU_Type.BRA_FU ; Inst_Info_Vect[1].FU_Type.DIV_FU ; Inst_Info_Vect[1].FU_Type.MUL_FU ; Inst_Info_Vect[1].FU_Type.INT_FU ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+; Inst_Info_Vect[1].FU_Type.INT_FU ; 0                                ; 0                                ; 0                                ; 0                                ; 0                                ; 0                                ;
+; Inst_Info_Vect[1].FU_Type.MUL_FU ; 0                                ; 0                                ; 0                                ; 0                                ; 1                                ; 1                                ;
+; Inst_Info_Vect[1].FU_Type.DIV_FU ; 0                                ; 0                                ; 0                                ; 1                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[1].FU_Type.BRA_FU ; 0                                ; 0                                ; 1                                ; 0                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[1].FU_Type.LOA_FU ; 0                                ; 1                                ; 0                                ; 0                                ; 0                                ; 1                                ;
+; Inst_Info_Vect[1].FU_Type.STO_FU ; 1                                ; 0                                ; 0                                ; 0                                ; 0                                ; 1                                ;
++----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+----------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                             ;
++-----------------------------------------------------------+--------------------+
+; Register name                                             ; Reason for Removal ;
++-----------------------------------------------------------+--------------------+
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.INT_FU ; Lost fanout        ;
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.MUL_FU ; Lost fanout        ;
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.DIV_FU ; Lost fanout        ;
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.BRA_FU ; Lost fanout        ;
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.LOA_FU ; Lost fanout        ;
+; RegisterRenamingUnit:RRU|Inst_Info_Vect[1].FU_Type.STO_FU ; Lost fanout        ;
+; Total Number of Removed Registers = 6                     ;                    ;
++-----------------------------------------------------------+--------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 5782  ;
+; Number of registers using Synchronous Clear  ; 143   ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 5782  ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 5344  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                           ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+; 130:1              ; 31 bits   ; 2666 LEs      ; 2666 LEs             ; 0 LEs                  ; Yes        ; |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[0].Side_T[7]                                                                                          ;
+; 130:1              ; 31 bits   ; 2666 LEs      ; 2666 LEs             ; 0 LEs                  ; Yes        ; |Macro|RegisterRenamingUnit:RRU|Inst_Info_Vect[0].Side_S[20]                                                                                         ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|ARF_Register_Data_Bitmask_Conc[2665]                                                    ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|ARF_Register_Data_Bitmask_Conc[731]                                                     ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|ARF_Register_Data_Bitmask_Conc[7480]                                                    ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|ARF_Register_Data_Bitmask_Conc[4847]                                                    ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RBU_Tag_Bitmask_Conc[122]                                                               ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RBU_Tag_Bitmask_Conc[4]                                                                 ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|FU_Register_Data_Bitmask_Conc[3371]                                                     ;
+; 3:1                ; 2112 bits ; 4224 LEs      ; 4224 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|FU_Register_Data_Bitmask_Conc[850]                                                      ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft9                                                                              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft9                                                                              ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 12 bits   ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft9                                                                              ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft9                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft9                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|ShiftLeft8                                                                              ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[420]                                                           ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[288]                                                           ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[193]                                                           ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[68]                                                            ;
+; 4:1                ; 58 bits   ; 116 LEs       ; 116 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[313]                                                           ;
+; 4:1                ; 58 bits   ; 116 LEs       ; 116 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[114]                                                           ;
+; 4:1                ; 58 bits   ; 116 LEs       ; 116 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[371]                                                           ;
+; 4:1                ; 58 bits   ; 116 LEs       ; 116 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[176]                                                           ;
+; 4:1                ; 26 bits   ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[438]                                                           ;
+; 4:1                ; 26 bits   ; 52 LEs        ; 52 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[221]                                                           ;
+; 4:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[279]                                                           ;
+; 4:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[59]                                                            ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[357]                                                           ;
+; 6:1                ; 6 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Rename_Tag[128]                                                           ;
+; 32:1               ; 32 bits   ; 672 LEs       ; 672 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_RenamedDataSelector:renameddataselector|RBU_Commit_Data[0][22] ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3|RRF_Free_Tags_Vect[1][4]              ;
+; 33:1               ; 24 bits   ; 528 LEs       ; 528 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Operands_Info_Out[0].Data_T[7]                                                          ;
+; 33:1               ; 24 bits   ; 528 LEs       ; 528 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Operands_Info_Out[0].Data_S[8]                                                          ;
+; 65:1               ; 7 bits    ; 301 LEs       ; 301 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Operands_Info_Out[0].Data_T[2]                                                          ;
+; 65:1               ; 7 bits    ; 301 LEs       ; 301 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Operands_Info_Out[0].Data_S[1]                                                          ;
+; 30:1               ; 2 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2|RRF_Free_Tags_Valid[1]                ;
+; 49:1               ; 2 bits    ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1|RRF_Free_Tags_Vect[1][5]              ;
+; 65:1               ; 2 bits    ; 86 LEs        ; 86 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1|RRF_Free_Tags_Valid[1]                ;
+; 4:1                ; 96 bits   ; 192 LEs       ; 192 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|Chosen_Register_Data[11]       ;
+; 3:1                ; 512 bits  ; 1024 LEs      ; 1024 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Register_Data[967]                                                        ;
+; 3:1                ; 512 bits  ; 1024 LEs      ; 1024 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Register_Data[31]                                                         ;
+; 3:1                ; 512 bits  ; 1024 LEs      ; 1024 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Register_Data[1856]                                                       ;
+; 3:1                ; 512 bits  ; 1024 LEs      ; 1024 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Register_Data[1452]                                                       ;
+; 11:1               ; 32 bits   ; 224 LEs       ; 224 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|Chosen_Register_Data[51]       ;
+; 11:1               ; 32 bits   ; 224 LEs       ; 224 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|Chosen_Register_Data[11]       ;
+; 16:1               ; 96 bits   ; 960 LEs       ; 960 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|Chosen_Register_Data[24]       ;
+; 64:1               ; 32 bits   ; 1344 LEs      ; 1344 LEs             ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder|Chosen_Register_Data[8]        ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Entries_Completed[22]                                                     ;
+; 3:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_ARF_Entries_Completed[2]                                                      ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_RRF_Entries_Completed[79]                                                     ;
+; 3:1                ; 64 bits   ; 128 LEs       ; 128 LEs              ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|Conc_Mask_RRF_Entries_Completed[57]                                                     ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3|Inst_RD_Free_Tag_Hist[0][0][5]        ;
+; 29:1               ; 2 bits    ; 38 LEs        ; 38 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2|Inst_RD_Free_Tag_Hist[0][0][6]        ;
+; 49:1               ; 2 bits    ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1|Inst_RD_Free_Tag_Hist[0][0][4]        ;
+; 67:1               ; 2 bits    ; 88 LEs        ; 88 LEs               ; 0 LEs                  ; No         ; |Macro|RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1|Inst_RD_Free_Tag_Hist[0][0][6]        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Entries_Masks ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                    ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                          ;
+; element_data_width ; 32    ; Signed Integer                                                                                                          ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Renamed_Entries_Masks ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                  ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                        ;
+; element_data_width ; 32    ; Signed Integer                                                                                                        ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_RRF_Completed_Entries_Masks ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                    ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                          ;
+; element_data_width ; 128   ; Signed Integer                                                                                                          ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Freed_Entries_Masks ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 32    ; Signed Integer                                                                                                      ;
+; element_data_width ; 32    ; Signed Integer                                                                                                      ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Updated_Is_Renamed ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                          ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                ;
+; element_data_width ; 32    ; Signed Integer                                                                                                ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Data_Masks ;
++--------------------+-------+----------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                 ;
++--------------------+-------+----------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                       ;
+; element_data_width ; 1024  ; Signed Integer                                                                                                       ;
++--------------------+-------+----------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Entry_Register_Tag_Masks ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                                ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                      ;
+; element_data_width ; 224   ; Signed Integer                                                                                                      ;
++--------------------+-------+---------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_ARF_Tags_Bitmasks ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                         ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                               ;
+; element_data_width ; 128   ; Signed Integer                                                                                               ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Tags_Bitmasks ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                        ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 5     ; Signed Integer                                                                                              ;
+; element_data_width ; 128   ; Signed Integer                                                                                              ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_RBU_Tags_Bitmasks ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                         ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                               ;
+; element_data_width ; 128   ; Signed Integer                                                                                               ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Tags_Bitmasks ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                            ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 3     ; Signed Integer                                                                                                  ;
+; element_data_width ; 128   ; Signed Integer                                                                                                  ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_ARF_Data_Bitmasks ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                         ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                               ;
+; element_data_width ; 4096  ; Signed Integer                                                                                               ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Data_Bitmasks ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                        ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 5     ; Signed Integer                                                                                              ;
+; element_data_width ; 4096  ; Signed Integer                                                                                              ;
++--------------------+-------+-------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Data_Bitmasks ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                            ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 2     ; Signed Integer                                                                                                  ;
+; element_data_width ; 4096  ; Signed Integer                                                                                                  ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1 ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name          ; Value ; Type                                                                                                               ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; num_rrf_regs_slice      ; 68    ; Signed Integer                                                                                                     ;
+; num_arf_regs_associated ; 9     ; Signed Integer                                                                                                     ;
+; offset_rrf_entry        ; 0     ; Signed Integer                                                                                                     ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2 ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name          ; Value ; Type                                                                                                               ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; num_rrf_regs_slice      ; 39    ; Signed Integer                                                                                                     ;
+; num_arf_regs_associated ; 8     ; Signed Integer                                                                                                     ;
+; offset_rrf_entry        ; 68    ; Signed Integer                                                                                                     ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3 ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; Parameter Name          ; Value ; Type                                                                                                               ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+; num_rrf_regs_slice      ; 21    ; Signed Integer                                                                                                     ;
+; num_arf_regs_associated ; 15    ; Signed Integer                                                                                                     ;
+; offset_rrf_entry        ; 107   ; Signed Integer                                                                                                     ;
++-------------------------+-------+--------------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:0:orred ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                            ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 3     ; Signed Integer                                                                                                  ;
+; element_data_width ; 7     ; Signed Integer                                                                                                  ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:1:orred ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                            ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 3     ; Signed Integer                                                                                                  ;
+; element_data_width ; 7     ; Signed Integer                                                                                                  ;
++--------------------+-------+-----------------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:chosen_free_tags_ctrl ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------+
+; Parameter Name     ; Value ; Type                                                                                                   ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------+
+; num_elements_array ; 3     ; Signed Integer                                                                                         ;
+; element_data_width ; 2     ; Signed Integer                                                                                         ;
++--------------------+-------+--------------------------------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:1:RS2_Searcher" ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                                                                    ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; operand_is_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                        ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:1:RS1_Searcher" ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                                                                    ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; operand_is_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                        ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS2_Searcher" ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                                                                    ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; operand_is_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                        ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher" ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                                                                    ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+; operand_is_busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed.                                        ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3" ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; Port                        ; Type  ; Severity ; Details                                                                            ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; arf_slice_regs_vect[74..66] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[64..62] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[60..57] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[54..53] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[51..49] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[47..44] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[42..41] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[35..34] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[26..25] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[22..20] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[17..16] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[1..0]   ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[56..55] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[31..30] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[28..27] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[24..23] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[19..18] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[15..13] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[9..8]   ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[6..2]   ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[65]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[61]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[52]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[48]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[43]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[40]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[39]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[38]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[37]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[36]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[33]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[32]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[29]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[12]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[11]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[10]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[7]      ; Input ; Info     ; Stuck at VCC                                                                       ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2" ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; Port                        ; Type  ; Severity ; Details                                                                            ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; arf_slice_regs_vect[39..38] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[34..33] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[30..28] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[32..31] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[27..25] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[23..22] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[20..19] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[17..16] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[12..6]  ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[4..0]   ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[37]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[36]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[35]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[24]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[21]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[18]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[15]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[14]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[13]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[5]      ; Input ; Info     ; Stuck at VCC                                                                       ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1" ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; Port                        ; Type  ; Severity ; Details                                                                            ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+; arf_slice_regs_vect[40..39] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[33..30] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[28..26] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[23..22] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[18..17] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[11..10] ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[43..41] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[38..34] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[25..24] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[16..14] ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[5..2]   ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[44]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[29]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[21]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[20]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[19]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[13]     ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[12]     ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[9]      ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[8]      ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[7]      ; Input ; Info     ; Stuck at GND                                                                       ;
+; arf_slice_regs_vect[6]      ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[1]      ; Input ; Info     ; Stuck at VCC                                                                       ;
+; arf_slice_regs_vect[0]      ; Input ; Info     ; Stuck at GND                                                                       ;
++-----------------------------+-------+----------+------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Freed_Entries_Masks" ;
++-----------------+-------+----------+--------------------------------------------------------------------------------------------+
+; Port            ; Type  ; Severity ; Details                                                                                    ;
++-----------------+-------+----------+--------------------------------------------------------------------------------------------+
+; vect[1022..991] ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[989..958]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[956..925]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[923..892]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[890..859]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[857..826]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[824..793]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[791..760]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[758..727]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[725..694]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[692..661]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[659..628]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[626..595]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[593..562]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[560..529]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[527..496]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[494..463]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[461..430]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[428..397]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[395..364]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[362..331]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[329..298]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[296..265]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[263..232]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[230..199]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[197..166]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[164..133]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[131..100]  ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[98..67]    ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[65..34]    ; Input ; Info     ; Stuck at GND                                                                               ;
+; vect[32..1]     ; Input ; Info     ; Stuck at GND                                                                               ;
++-----------------+-------+----------+--------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF"                                                                   ;
++-------------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                                      ; Type   ; Severity ; Details                                                                             ;
++-------------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; inst_registers_tags[0].Immediate          ; Input  ; Info     ; Stuck at GND                                                                        ;
+; inst_registers_tags[1].Immediate          ; Input  ; Info     ; Stuck at GND                                                                        ;
+; inst_registers_ctrl[0].Is_Immediate_Ready ; Input  ; Info     ; Stuck at GND                                                                        ;
+; inst_registers_ctrl[1].Is_Immediate_Ready ; Input  ; Info     ; Stuck at GND                                                                        ;
+; rbu_renamed_info                          ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "RegisterRenamingUnit:RRU"                                                                                       ;
++----------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                             ; Type   ; Severity ; Details                                                                             ;
++----------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; instructions_control_vect_out[1] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; instructions_info_vect_out[1]    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 5782                        ;
+;     CLR               ; 295                         ;
+;     CLR SCLR          ; 143                         ;
+;     ENA CLR           ; 5344                        ;
+; arriav_lcell_comb     ; 19508                       ;
+;     arith             ; 10                          ;
+;         0 data inputs ; 1                           ;
+;         2 data inputs ; 1                           ;
+;         3 data inputs ; 1                           ;
+;         4 data inputs ; 6                           ;
+;         5 data inputs ; 1                           ;
+;     extend            ; 1130                        ;
+;         7 data inputs ; 1130                        ;
+;     normal            ; 18368                       ;
+;         1 data inputs ; 1                           ;
+;         2 data inputs ; 1262                        ;
+;         3 data inputs ; 1247                        ;
+;         4 data inputs ; 2590                        ;
+;         5 data inputs ; 4569                        ;
+;         6 data inputs ; 8699                        ;
+; boundary_port         ; 333                         ;
+;                       ;                             ;
+; Max LUT depth         ; 18.00                       ;
+; Average LUT depth     ; 11.03                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:02:42     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 24.1std.0 Build 1077 03/04/2025 SC Lite Edition
+    Info: Processing started: Fri Dec 25 10:55:02 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off RegisterRenamingUnit -c Macro
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/macro.vhd
+    Info (12022): Found design unit 1: Macro-behavioral File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 23
+    Info (12023): Found entity 1: Macro File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/or_reducer.vhd
+    Info (12022): Found design unit 1: OR_Reducer-behavioral File: C:/Users/enzin/Downloads/a/vhdl/OR_Reducer.vhd Line: 17
+    Info (12023): Found entity 1: OR_Reducer File: C:/Users/enzin/Downloads/a/vhdl/OR_Reducer.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_arf_datavaliditychecker.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_ARF_DataValidityChecker-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_DataValidityChecker.vhd Line: 29
+    Info (12023): Found entity 1: RegisterRenamingUnit_ARF_DataValidityChecker File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_DataValidityChecker.vhd Line: 21
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_arf_operanddataselector.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_ARF_OperandDataSelector-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_OperandDataSelector.vhd Line: 20
+    Info (12023): Found entity 1: RegisterRenamingUnit_ARF_OperandDataSelector File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_OperandDataSelector.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_arf_priorityencoder.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_ARF_PriorityEncoder-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_PriorityEncoder.vhd Line: 33
+    Info (12023): Found entity 1: RegisterRenamingUnit_ARF_PriorityEncoder File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_PriorityEncoder.vhd Line: 19
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_arf_renameddataselector.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_ARF_RenamedDataSelector-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_RenamedDataSelector.vhd Line: 16
+    Info (12023): Found entity 1: RegisterRenamingUnit_ARF_RenamedDataSelector File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF_RenamedDataSelector.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_arf.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_ARF-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 29
+    Info (12023): Found entity 1: RegisterRenamingUnit_ARF File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_rrf_operanddataselector.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_RRF_OperandDataSelector-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_OperandDataSelector.vhd Line: 24
+    Info (12023): Found entity 1: RegisterRenamingUnit_RRF_OperandDataSelector File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_OperandDataSelector.vhd Line: 8
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_rrf_readydatafinder.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_RRF_ReadyDataFinder-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_ReadyDataFinder.vhd Line: 16
+    Info (12023): Found entity 1: RegisterRenamingUnit_RRF_ReadyDataFinder File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_ReadyDataFinder.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_rrf_tagfinder.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_RRF_TagFinder-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_TagFinder.vhd Line: 22
+    Info (12023): Found entity 1: RegisterRenamingUnit_RRF_TagFinder File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF_TagFinder.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit_rrf.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit_RRF-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 35
+    Info (12023): Found entity 1: RegisterRenamingUnit_RRF File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 7
+Info (12021): Found 2 design units, including 1 entities, in source file /users/enzin/downloads/a/vhdl/registerrenamingunit.vhd
+    Info (12022): Found design unit 1: RegisterRenamingUnit-behavioral File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd Line: 27
+    Info (12023): Found entity 1: RegisterRenamingUnit File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd Line: 6
+Info (12021): Found 2 design units, including 0 entities, in source file /users/enzin/downloads/a/vhdl/riscv_package.vhd
+    Info (12022): Found design unit 1: RiscV_Package File: C:/Users/enzin/Downloads/a/vhdl/RiscV_Package.vhd Line: 6
+    Info (12022): Found design unit 2: RiscV_Package-body File: C:/Users/enzin/Downloads/a/vhdl/RiscV_Package.vhd Line: 601
+Info (12127): Elaborating entity "Macro" for the top level hierarchy
+Info (12128): Elaborating entity "RegisterRenamingUnit" for hierarchy "RegisterRenamingUnit:RRU" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 63
+Warning (10036): Verilog HDL or VHDL warning at RegisterRenamingUnit.vhd(61): object "RBU_Renamed_Info" assigned a value but never read File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd Line: 61
+Info (12128): Elaborating entity "RegisterRenamingUnit_ARF" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd Line: 129
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Entries_Masks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 287
+Info (12128): Elaborating entity "RegisterRenamingUnit_ARF_PriorityEncoder" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_PriorityEncoder:RRU_ARF_PE" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 316
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_RRF_Completed_Entries_Masks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 390
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Freed_Entries_Masks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 424
+Info (12128): Elaborating entity "RegisterRenamingUnit_ARF_DataValidityChecker" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_DataValidityChecker:RRU_ARF_DVC" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 467
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:ORR_Reduce_ARF_Completed_Data_Masks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 498
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|OR_Reducer:Reduction_Entry_Register_Tag_Masks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 542
+Info (12128): Elaborating entity "RegisterRenamingUnit_ARF_RenamedDataSelector" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_RenamedDataSelector:renameddataselector" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 665
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "oo_DATA_Hist" into its bus
+Info (12128): Elaborating entity "RegisterRenamingUnit_ARF_OperandDataSelector" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_ARF:ARF|RegisterRenamingUnit_ARF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_ARF.vhd Line: 693
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit.vhd Line: 152
+Warning (10036): Verilog HDL or VHDL warning at RegisterRenamingUnit_RRF.vhd(228): object "RS1_Is_Busy" assigned a value but never read File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 228
+Warning (10036): Verilog HDL or VHDL warning at RegisterRenamingUnit_RRF.vhd(232): object "RS2_Is_Busy" assigned a value but never read File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 232
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "RRF_Chosen_Free_Tags_Bank" into its bus
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Tags_Bitmasks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 333
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_Update_Tags_Bitmasks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 358
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_ARF_Data_Bitmasks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 430
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:Reduction_FU_Data_Bitmasks" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 440
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF_ReadyDataFinder" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_ReadyDataFinder:readydatafinder" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 547
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "Chosen_RD_Hist" into its bus
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF_TagFinder" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S1" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 609
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "Inst_RD_Free_Tag_Hist" into its bus
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF_TagFinder" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S2" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 624
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "Inst_RD_Free_Tag_Hist" into its bus
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF_TagFinder" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_TagFinder:RRU_RRF_FTF_S3" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 639
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "Inst_RD_Free_Tag_Hist" into its bus
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:\chosen_free_tags_inst:0:orred" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 677
+Info (12128): Elaborating entity "OR_Reducer" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|OR_Reducer:chosen_free_tags_ctrl" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 688
+Info (12128): Elaborating entity "RegisterRenamingUnit_RRF_OperandDataSelector" for hierarchy "RegisterRenamingUnit:RRU|RegisterRenamingUnit_RRF:RRF|RegisterRenamingUnit_RRF_OperandDataSelector:\Operand_Searchers:0:RS1_Searcher" File: C:/Users/enzin/Downloads/a/vhdl/RegisterRenamingUnit_RRF.vhd Line: 732
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 6 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 32 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[0]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[1]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[2]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[3]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[4]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[5]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[6]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[7]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[8]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[9]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[10]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[11]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[12]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[13]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[14]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[15]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[16]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[17]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[18]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[19]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[20]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[21]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[22]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[23]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[24]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[25]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[26]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[27]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[28]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[29]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[30]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Inst_Info.Immediate[31]" File: C:/Users/enzin/Downloads/a/vhdl/Macro.vhd Line: 16
+Info (21057): Implemented 19918 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 181 input pins
+    Info (21059): Implemented 152 output pins
+    Info (21061): Implemented 19585 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 37 warnings
+    Info: Peak virtual memory: 5297 megabytes
+    Info: Processing ended: Fri Dec 25 10:58:20 2026
+    Info: Elapsed time: 00:03:18
+    Info: Total CPU time (on all processors): 00:03:45
+
+

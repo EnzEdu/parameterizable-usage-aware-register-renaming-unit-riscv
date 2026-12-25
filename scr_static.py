@@ -22,7 +22,7 @@ class Static_Analyser:
         self.analyser()
 
     def set_compiler_variables(self):
-        self.c_compilers_names = ['gcc']
+        self.riscv_gcc_bin_path = "~/Desktop/enzo/riscv-gnu-toolchain-RV32IM/riscv/bin/riscv32-unknown-elf-gcc"
 
         # https://en.wikichip.org/wiki/risc-v/registers
         riscv_abi_arch = [
@@ -82,114 +82,115 @@ class Static_Analyser:
                     zip_ref.extractall('./out/static_analysis/repos/')
 
         opt_levels = ["O0", "O1", "O2", "O3"]
-        #for opt_level in opt_levels:
-        for repo_name in list_repo_names:
-            path_to_assembly = './out/static_analysis/assembly/' + repo_name + '/'
-            print(repo_name, " ", path_to_assembly)
-
-            # Finds all the C files on project directory
-            # Creates tuple (path to C file, C file_name)
-            list_source_code_files = []
-            for path in Path('./out/static_analysis/repos/' + repo_name).rglob('*.c'):
-                list_source_code_files.append((str(path), path.name))
-
-            for file_tuple_info in list_source_code_files:
-                path_to_source_code = './' + file_tuple_info[0]
-                self.num_files_analyzed = self.num_files_analyzed + 1
-
-                # PLACEHOLDER change to also get .h files
-                file_name = ""
-                file_extension = ""
-                if (file_tuple_info[1].find('.c') != -1):
-                    file_name = file_tuple_info[1].split('.c')[0]
-                    file_extension = ".c"
-                else:
-                    continue
-
-                # Calls compiler to generate the asm file
-                compiler_command = '~/Desktop/enzo/riscv-gnu-toolchain-RV32IM/riscv/bin/riscv32-unknown-elf-gcc -march=rv32im -mabi=ilp32 -g -' + opt_levels[2] + ' -o ' + path_to_assembly + file_name + '.s -fno-verbose-asm -S -fdiagnostics-color=always ' + path_to_source_code
-
-                retcode = subprocess.run(compiler_command, stdout=subprocess.PIPE, shell=True)
-                if (retcode.returncode != 0):
-                    continue
-
-                # Removes fluff weird things from the generated asm file
-                for line in fileinput.input(path_to_assembly + file_name + '.s', inplace = True):
-                    if not module_regularexpression.search('^((\t)?\\.)', line):
-                        print(line, end="")
-
-                # Counts the register utilized in each machine/assembly instruction
-                # Instructions without destination register (store, branch, jump with no dr)
-                NO_DEST_INSTRUCTIONS = {
-                    'sw', 'sh', 'sb',           # stores
-                    'beq', 'bne', 'blt', 'bge', # branches
-                    'bltu', 'bgeu',
-                    'bgt', 'ble', 'bgtu', 'bleu',
-                    'j', 'jr',                   # jumps with no destination register
-                }
-                
+        for opt_level in opt_levels:
+            for repo_name in list_repo_names:
+                path_to_assembly = './out/static_analysis/assembly/' + repo_name + '/'
+                print(repo_name, " ", path_to_assembly)
+    
+                # Finds all the C files on project directory
+                # Creates tuple (path to C file, C file_name)
+                list_source_code_files = []
+                for path in Path('./out/static_analysis/repos/' + repo_name).rglob('*.c'):
+                    list_source_code_files.append((str(path), path.name))
+    
+                for file_tuple_info in list_source_code_files:
+                    path_to_source_code = './' + file_tuple_info[0]
+                    self.num_files_analyzed = self.num_files_analyzed + 1
+    
+                    # PLACEHOLDER change to also get .h files
+                    file_name = ""
+                    file_extension = ""
+                    if (file_tuple_info[1].find('.c') != -1):
+                        file_name = file_tuple_info[1].split('.c')[0]
+                        file_extension = ".c"
+                    else:
+                        continue
+    
+                    # Calls compiler to generate the asm file
+                    compiler_command = self.riscv_gcc_bin_path + ' -march=rv32im -mabi=ilp32 -g -' + opt_level + ' -o ' + path_to_assembly + file_name + '.s -fno-verbose-asm -S -fdiagnostics-color=always ' + path_to_source_code
+    
+                    retcode = subprocess.run(compiler_command, stdout=subprocess.PIPE, shell=True)
+                    if (retcode.returncode != 0):
+                        continue
+    
+                    # Removes fluff weird things from the generated asm file
+                    for line in fileinput.input(path_to_assembly + file_name + '.s', inplace = True):
+                        if not module_regularexpression.search('^((\t)?\\.)', line):
+                            print(line, end="")
+    
+                    # Counts the register utilized in each machine/assembly instruction
+                    # Instructions without destination register (store, branch, jump with no dr)
+                    NO_DEST_INSTRUCTIONS = {
+                        'sw', 'sh', 'sb',           # stores
+                        'beq', 'bne', 'blt', 'bge', # branches
+                        'bltu', 'bgeu',
+                        'bgt', 'ble', 'bgtu', 'bleu',
+                        'j', 'jr',                   # jumps with no destination register
+                    }
+                    
+                    for arch in self.architectures_dict:
+                        for register_info in arch:
+                            register_names = register_info[0]
+    
+                            for alias in register_names:
+                                asm_file = open(path_to_assembly + file_name + '.s', 'r')
+                                for line in asm_file:
+                                    word_list = module_regularexpression.findall(r'\w+', line)
+                                    if word_list and word_list[0] not in NO_DEST_INSTRUCTIONS:
+                                        if len(word_list) > 1 and word_list[1] == alias:
+                                            register_info[1] += 1
+    
+                                asm_file.close()
+    
+                # Erase project's asm directory
+                time.sleep(3)
+                #shutil.rmtree(path_to_assembly)
+                #shutil.rmtree('./source-code/' + repo_name)
+                #Path.unlink('./source-code/' + repo.get('repo_name') + '.zip')
+    
+    
+            with open("sa_" + opt_level + "_info.txt", "w") as f:
                 for arch in self.architectures_dict:
                     for register_info in arch:
-                        register_names = register_info[0]
-
-                        for alias in register_names:
-                            asm_file = open(path_to_assembly + file_name + '.s', 'r')
-                            for line in asm_file:
-                                word_list = module_regularexpression.findall(r'\w+', line)
-                                if word_list and word_list[0] not in NO_DEST_INSTRUCTIONS:
-                                    if len(word_list) > 1 and word_list[1] == alias:
-                                        register_info[1] += 1
-
-                            asm_file.close()
-
-            # Erase project's asm directory
-            time.sleep(3)
-            #shutil.rmtree(path_to_assembly)
-            #shutil.rmtree('./source-code/' + repo_name)
-            #Path.unlink('./source-code/' + repo.get('repo_name') + '.zip')
-
-
-        for arch in self.architectures_dict:
-            for register_info in arch:
-                print(register_info)
-        print()
-        print("10 repositories analyzed")
-        print(self.num_files_analyzed, " files analyzed")
-        print()
-
-
-        # Sample data: list of registers and their values
-        registers = self.architectures_dict[0]
-
-        # Separate the registers and values for plotting
-        labels = [reg[0][0] for reg in registers]
-        values = [reg[1] for reg in registers]
-
-
-        # Define the positions of the bars on the x-axis with more spacing
-        x_positions = np.arange(len(labels))# * 2  # Multiply by 1.5 to increase spacing
-
-        # Create the bar plot
-        fig = plt.figure(figsize=(16, 9))
-        pog = plt.bar(labels, values, color='blue')
-
-        # Add labels and title
-        plt.xlabel('Registers')
-        plt.ylabel('Values')
-        plt.title('Register Values Bar Graph')
-
-        # Set custom x-axis tick positions and labels
-        plt.xticks(x_positions, labels, fontsize=8)
-
-        # Adjust layout to make sure everything fits
-        plt.tight_layout()
-
-        # Save the plot as .png and .pdf
-        plt.savefig(opt_levels[2] + '_register_values_graph.png', dpi=300, bbox_inches='tight')
-        plt.savefig(opt_levels[2] + '_register_values_graph.pdf', bbox_inches='tight')
-
-        # Display the plot
-        plt.show()
+                        f.write(f"{register_info}\n")
+                f.write("\n")
+                f.write("10 repositories analyzed\n")
+                f.write(f"{self.num_files_analyzed} files analyzed\n")
+                f.write("\n")
+    
+    
+            # Sample data: list of registers and their values
+            registers = self.architectures_dict[0]
+    
+            # Separate the registers and values for plotting
+            labels = [reg[0][0] for reg in registers]
+            values = [reg[1] for reg in registers]
+    
+    
+            # Define the positions of the bars on the x-axis with more spacing
+            x_positions = np.arange(len(labels))# * 2  # Multiply by 1.5 to increase spacing
+    
+            # Create the bar plot
+            fig = plt.figure(figsize=(16, 9))
+            pog = plt.bar(labels, values, color='blue')
+    
+            # Add labels and title
+            plt.xlabel('Registers')
+            plt.ylabel('Values')
+            plt.title('Register Values Bar Graph')
+    
+            # Set custom x-axis tick positions and labels
+            plt.xticks(x_positions, labels, fontsize=8)
+    
+            # Adjust layout to make sure everything fits
+            plt.tight_layout()
+    
+            # Save the plot as .png and .pdf
+            plt.savefig("sa_" + opt_level + '_register_values_graph.png', dpi=300, bbox_inches='tight')
+            plt.savefig("sa_" + opt_level + '_register_values_graph.pdf', bbox_inches='tight')
+    
+            # Display the plot
+            #plt.show()
 
 
 
@@ -216,7 +217,7 @@ class Static_Analyser:
 
 
 def main():
-    scraper = Static_Analyser()
+    analyser = Static_Analyser()
 
 if __name__ == "__main__":
     main()
